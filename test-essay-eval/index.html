@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>시험용 서논술형 평가</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:#f4f6fa;color:#222;line-height:1.6}
+header{background:#2b4c7e;color:#fff;padding:20px 24px}
+header h1{margin:0 0 6px;font-size:1.5rem}
+header .meta{font-size:.95rem;opacity:.95}
+.wrap{display:flex;gap:20px;padding:20px;max-width:1400px;margin:0 auto;align-items:flex-start}
+main{flex:1 1 60%;min-width:0}
+aside{flex:1 1 40%;position:sticky;top:20px}
+.card{background:#fff;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:18px 20px;margin-bottom:18px}
+.card h2{margin-top:0;font-size:1.15rem;color:#2b4c7e}
+.notice ul{margin:0;padding-left:20px}
+.notice li{margin-bottom:4px}
+.q-title{font-weight:bold;font-size:1.05rem}
+.score{display:inline-block;background:#e8eef8;color:#2b4c7e;border-radius:12px;padding:0 10px;font-size:.85rem;margin-left:6px}
+.cond{background:#fff8e1;border-left:4px solid #f0b400;padding:6px 10px;margin:10px 0;font-size:.93rem}
+textarea{width:100%;min-height:160px;padding:10px;font-size:1rem;font-family:inherit;border:1px solid #ccd;border-radius:6px;resize:vertical}
+.count{text-align:right;font-size:.88rem;color:#666}
+.count.over{color:#d32f2f;font-weight:bold}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row label{flex:1 1 180px;display:flex;flex-direction:column;font-weight:bold;font-size:.95rem}
+.row input{margin-top:4px;padding:8px;font-size:1rem;border:1px solid #ccd;border-radius:6px}
+button{background:#2b4c7e;color:#fff;border:none;border-radius:6px;padding:12px 22px;font-size:1rem;cursor:pointer;width:100%}
+button:hover{background:#1f3a63}
+#msg{margin-top:10px;font-size:.95rem;color:#2e7d32;display:none}
+#msg.err{color:#d32f2f}
+.saved{font-size:.85rem;color:#888;margin-top:6px}
+iframe{width:100%;height:640px;border:1px solid #ccd;border-radius:8px;background:#fff}
+@media (max-width:900px){.wrap{flex-direction:column;padding:12px}aside{position:static;width:100%}iframe{height:520px}header h1{font-size:1.25rem}}
+</style>
+</head>
+<body>
+<header>
+  <h1>시험용 서논술형 평가</h1>
+  <div class="meta">과목: 통합사회 1학년 &nbsp;|&nbsp; 마감 일시: 2026년 12월 9일 17시</div>
+</header>
+<div class="wrap">
+<main>
+  <section class="card notice">
+    <h2>유의 사항</h2>
+    <ul>
+      <li>문항을 읽고 조건에 맞게 답안을 작성하세요.</li>
+      <li>작성 중인 답안은 이 브라우저에 자동 저장됩니다.</li>
+      <li>학번과 이름을 입력한 뒤 <b>'답안 복사'</b> 버튼을 누르고, 복사된 내용을 오른쪽(모바일은 아래) 채팅창에 붙여넣어 보내세요.</li>
+      <li><b>채팅창으로 제출하면 답안이 저장되고 선생님(관리자) 이메일로 전달됩니다.</b></li>
+      <li>마감 일시(2026년 12월 9일 17시)까지 제출하세요.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <div class="q-title">문항 1 <span class="score">10점</span></div>
+    <p>기후 변화를 줄이기 위해 개인과 정부가 해야 할 일을 각각 한 가지씩 쓰고 그 이유를 설명하시오.</p>
+    <div class="cond">조건: 300자 이내</div>
+    <textarea id="a1" placeholder="1번 답안을 작성하세요."></textarea>
+    <div class="count" id="c1">0 / 300자</div>
+  </section>
+
+  <section class="card">
+    <h2>제출 정보</h2>
+    <div class="row">
+      <label>학번<input id="sid" type="text" inputmode="numeric" placeholder="예: 10101"></label>
+      <label>이름<input id="sname" type="text" placeholder="이름"></label>
+    </div>
+    <div style="margin-top:14px"><button id="copyBtn" type="button">답안 복사</button></div>
+    <div id="msg"></div>
+    <div class="saved" id="saved"></div>
+  </section>
+</main>
+<aside>
+  <section class="card">
+    <h2>답안 제출 채팅창</h2>
+    <p style="margin-top:0;font-size:.92rem">'답안 복사' 후 아래 채팅창에 붙여넣기(Ctrl+V / 길게 눌러 붙여넣기)하여 보내세요.</p>
+    <iframe src="https://copilotstudio.microsoft.com/environments/Default-9ef36566-f756-4f11-9c5f-307c10f409f9/bots/cre46_bot_6or0mk/webchat?__version__=2&amp;enableFileAttachment=false" title="답안 제출 채팅창"></iframe>
+  </section>
+</aside>
+</div>
+<script>
+(function(){
+  var EVAL = '시험용 서논술형 평가';
+  var KEY = 'seonnonsul_test-essay-eval';
+  var qs = [{id:'a1', cnt:'c1', limit:300}];
+  var fields = ['sid','sname'].concat(qs.map(function(q){return q.id;}));
+  function $(id){return document.getElementById(id);}
+  function load(){
+    try{
+      var d = JSON.parse(localStorage.getItem(KEY) || '{}');
+      fields.forEach(function(f){ if(d[f]) $(f).value = d[f]; });
+      if(d._t) $('saved').textContent = '마지막 자동 저장: ' + d._t;
+    }catch(e){}
+  }
+  function save(){
+    try{
+      var d = {};
+      fields.forEach(function(f){ d[f] = $(f).value; });
+      d._t = new Date().toLocaleString('ko-KR');
+      localStorage.setItem(KEY, JSON.stringify(d));
+      $('saved').textContent = '마지막 자동 저장: ' + d._t;
+    }catch(e){}
+  }
+  function count(q){
+    var n = $(q.id).value.length, el = $(q.cnt);
+    el.textContent = n + ' / ' + q.limit + '자';
+    el.className = 'count' + (n > q.limit ? ' over' : '');
+  }
+  function show(t, err){
+    var m = $('msg');
+    m.textContent = t;
+    m.className = err ? 'err' : '';
+    m.style.display = 'block';
+  }
+  function fallbackCopy(text){
+    var t = document.createElement('textarea');
+    t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select();
+    var ok = false;
+    try{ ok = document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(t);
+    return ok;
+  }
+  load();
+  qs.forEach(function(q){
+    count(q);
+    $(q.id).addEventListener('input', function(){ count(q); save(); });
+  });
+  ['sid','sname'].forEach(function(f){ $(f).addEventListener('input', save); });
+  $('copyBtn').addEventListener('click', function(){
+    var sid = $('sid').value.trim(), name = $('sname').value.trim();
+    if(!sid || !name){ show('학번과 이름을 입력하세요.', true); return; }
+    var empty = qs.filter(function(q){ return !$(q.id).value.trim(); });
+    if(empty.length){ show('작성하지 않은 문항이 있습니다.', true); return; }
+    var over = qs.filter(function(q){ return $(q.id).value.length > q.limit; });
+    var ans = qs.map(function(q, i){ return (i+1) + '번 ' + $(q.id).value.trim().replace(/\s*\n+\s*/g, ' '); }).join(' ');
+    var text = '답안을 제출합니다. 평가명: ' + EVAL + ', 학번: ' + sid + ', 이름: ' + name + '. 답안: ' + ans;
+    var done = function(){
+      show((over.length ? '(주의: 글자 수 조건을 넘은 문항이 있습니다) ' : '') + '답안이 복사되었습니다. 오른쪽(모바일은 아래) 채팅창에 붙여넣어 보내세요.', over.length > 0);
+    };
+    var fail = function(){ show('복사에 실패했습니다. 답안을 직접 복사해 주세요.', true); };
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text) ? done() : fail(); });
+    } else {
+      fallbackCopy(text) ? done() : fail();
+    }
+  });
+})();
+</script>
+</body>
+</html>
