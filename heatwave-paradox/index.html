@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>폭염의 역설: 통합적 관점으로 바라보기 | 서논술형 평가</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#f4f6f9;color:#222;line-height:1.6}
+  header{background:#b8401f;color:#fff;padding:16px 20px;position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  header h1{margin:0;font-size:1.25rem}
+  header .meta{font-size:.9rem;opacity:.95}
+  #timer{font-size:1.3rem;font-weight:700;background:rgba(0,0,0,.25);padding:6px 14px;border-radius:8px;font-variant-numeric:tabular-nums}
+  #timer.warn{background:#ffd54f;color:#000}
+  #timer.over{background:#000}
+  .wrap{display:flex;gap:20px;padding:20px;max-width:1500px;margin:0 auto;align-items:flex-start}
+  main{flex:1 1 60%;min-width:0}
+  aside{flex:1 1 40%;position:sticky;top:90px;min-width:320px}
+  .card{background:#fff;border-radius:12px;padding:18px 20px;margin-bottom:18px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .card h2{margin:0 0 10px;font-size:1.1rem;color:#b8401f}
+  .notice li{margin-bottom:4px}
+  .notice strong{color:#b8401f}
+  .std{font-size:.85rem;color:#555;background:#fafafa;border-left:3px solid #ccc;padding:8px 12px;margin-top:8px}
+  .info{display:flex;gap:12px;flex-wrap:wrap}
+  .info label{flex:1 1 160px;font-weight:600}
+  input[type=text]{width:100%;padding:9px;border:1px solid #bbb;border-radius:6px;font-size:1rem;margin-top:4px}
+  .passage{border:1px solid #ddd;border-radius:8px;padding:12px 14px;margin:12px 0;background:#fffdf8}
+  .passage .tag{font-weight:700;color:#b8401f}
+  .passage ul{margin:6px 0;padding-left:20px}
+  .src{font-size:.83rem;color:#666;text-align:right;margin-top:6px}
+  .q{margin-top:22px}
+  .q h3{font-size:1rem;margin:0 0 6px}
+  .pts{display:inline-block;background:#b8401f;color:#fff;border-radius:4px;padding:0 6px;font-size:.8rem;margin-left:4px}
+  .claim{background:#f1f1f1;border-radius:6px;padding:10px 14px;font-style:italic;margin:8px 0}
+  table{width:100%;border-collapse:collapse;margin-top:8px}
+  th,td{border:1px solid #ccc;padding:6px;vertical-align:top}
+  th{background:#f7e6e0;width:110px;text-align:center}
+  thead th{background:#b8401f;color:#fff}
+  textarea{width:100%;padding:9px;border:1px solid #bbb;border-radius:6px;font-size:.95rem;font-family:inherit;resize:vertical;line-height:1.5}
+  textarea:disabled,input:disabled{background:#eee}
+  .cnt{text-align:right;font-size:.85rem;color:#666}
+  .cnt.ok{color:#2e7d32;font-weight:600}
+  .cnt.over{color:#c62828;font-weight:600}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
+  button{font-size:1rem;padding:11px 18px;border:0;border-radius:8px;cursor:pointer;font-weight:600}
+  .primary{background:#b8401f;color:#fff}
+  .secondary{background:#e0e0e0;color:#222}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .chat{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);overflow:hidden;display:flex;flex-direction:column}
+  .chat .ch{background:#333;color:#fff;padding:10px 14px;font-weight:700}
+  .chat .ch small{display:block;font-weight:400;opacity:.85}
+  .chat .frame{height:calc(100vh - 190px);min-height:560px}
+  #saved{font-size:.8rem;color:#2e7d32}
+  .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;align-items:center;justify-content:center;padding:16px}
+  .modal.show{display:flex}
+  .modal .box{background:#fff;border-radius:12px;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:20px}
+  .modal pre{white-space:pre-wrap;background:#f5f5f5;padding:10px;border-radius:6px;font-size:.85rem;max-height:40vh;overflow:auto}
+  .done{background:#e8f5e9;border:2px solid #2e7d32;color:#1b5e20}
+  .hidden{display:none}
+  @media (max-width:900px){
+    .wrap{flex-direction:column;padding:12px}
+    aside{position:static;width:100%;min-width:0}
+    .chat .frame{height:600px}
+    th{width:72px;font-size:.9rem}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>폭염의 역설: 통합적 관점으로 바라보기</h1>
+    <div class="meta">고1 통합사회1 · Ⅰ. 통합적 관점 · 총 10점 · 평가 시간 30분</div>
+  </div>
+  <div id="timer" title="남은 시간">30:00</div>
+</header>
+
+<div class="wrap">
+<main>
+  <section class="card notice">
+    <h2>유의 사항</h2>
+    <ul>
+      <li>학번과 이름을 입력하고 <strong>[응시 시작]</strong>을 누르면 30분 타이머가 시작됩니다. (새로고침해도 시간은 이어집니다.)</li>
+      <li>작성 중인 답안은 이 브라우저에 <strong>자동 저장</strong>됩니다. 같은 기기·브라우저로 응시하세요.</li>
+      <li>답안을 다 쓰면 <strong>[답안 제출]</strong> → 확인 창에서 <strong>[복사하고 제출하기]</strong>를 누른 뒤, <strong>서논술형 제출 창구</strong>(오른쪽, 모바일은 아래 채팅창)에 붙여넣어(Ctrl+V) 보내세요.</li>
+      <li><strong>채팅창으로 제출하면 답안이 저장되고 선생님(관리자) 이메일로 전달됩니다.</strong></li>
+      <li>시간이 끝나면 답안 수정이 잠기고 제출 창이 열립니다. 반드시 제출 창구로 전송까지 마쳐야 제출로 인정됩니다.</li>
+    </ul>
+    <div class="std">
+      <b>성취기준</b><br>
+      [10통사1-01-01] 인간, 사회, 환경을 바라보는 시간적, 공간적, 사회적, 윤리적 관점의 의미와 특징을 사례를 통해 파악한다.<br>
+      [10통사1-01-02] 인간, 사회, 환경의 탐구에 통합적 관점이 요청되는 이유를 도출하고 이를 탐구에 적용한다.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>응시자 정보</h2>
+    <div class="info">
+      <label>학번<input type="text" id="sid" inputmode="numeric" maxlength="10" placeholder="예: 10101" autocomplete="off"></label>
+      <label>이름<input type="text" id="sname" maxlength="20" placeholder="이름" autocomplete="off"></label>
+    </div>
+    <div class="btns"><button class="primary" id="startBtn">응시 시작</button></div>
+  </section>
+
+  <section class="card" id="exam">
+    <h2>문항 <span class="pts">10점</span></h2>
+    <p><b>다음 자료를 읽고 물음에 답하시오.</b></p>
+
+    <div class="passage">
+      <span class="tag">(가)</span> 질병관리청이 5월 15일부터 9월 30일까지 전국 516개 응급실에서 온열질환을 감시했다. 2026년 온열질환자는 4,066명으로 전년(4,460명)보다 394명(8.8%) 줄었다. 그러나 추정 사망자는 36명으로 전년(29명)보다 늘었다. 이는 2011년 감시를 시작한 뒤 2018년(48명) 다음으로 많은 수이다.
+      <ul>
+        <li>환자 중 65세 이상: 34.9% / 환자 중 남성: 77.2%</li>
+        <li>실외에서 발생: 75.3%(작업장 26.1%, 논밭 12.5%, 길가 12.0%)</li>
+        <li>지역별 사망자: 서울과 전북이 각각 6명으로 가장 많음</li>
+      </ul>
+      <div class="src">출처: 서울신문(2026. 10. 2.) 「올해 온열질환자는 줄었는데 사망자는 역대 2위…'폭염의 역설' 왜?」 재구성</div>
+    </div>
+
+    <div class="passage">
+      <span class="tag">(나)</span> 사망자는 전년보다 24.1% 늘었다. 8월 1~10일에 환자 1,547명(38%)과 사망자 16명(44.4%)이 몰렸다.
+      <ul>
+        <li>집에서 발생한 환자: 237명 → 353명(48.9% 증가)</li>
+        <li>실내 발생 비중: 20.8% → 24.7%</li>
+        <li>80세 이상 사망자: 17명(47.2%), 전년 10명보다 늘어남</li>
+        <li>집에서 숨진 사람: 3명 → 10명</li>
+      </ul>
+      <div class="src">출처: 서울신문(2026. 10. 13.) 「집에서도 덮치는 열사병…고령층 온열질환 사망 급증」 재구성</div>
+    </div>
+
+    <div class="passage">
+      <span class="tag">(다)</span>
+      <ul>
+        <li>연도별 온열질환자(사망자) 수: 2023년 2,818명(32명), 2024년 3,704명(34명), 2025년 4,460명(29명)</li>
+        <li>2025년 직업별 환자 수: 단순노무 종사자 1,160명(26.0%), 무직 589명(13.2%), 농림어업 종사자 348명(7.8%)</li>
+      </ul>
+      <div class="src">출처: 질병관리청 보도자료(2026. 5. 14.) 「폭염대비 온열질환 발생 감시 시작!」</div>
+    </div>
+
+    <div class="q">
+      <h3>1-1. <span class="pts">4점</span></h3>
+      <p>자료 (가)~(다)에서 <b>시간적·공간적·사회적·윤리적 관점</b>으로 분석할 수 있는 근거를 하나씩 찾으시오. 각 근거가 해당 관점과 어떻게 연결되는지 관점의 의미를 들어 쓰시오.</p>
+      <table>
+        <thead><tr><th>관점</th><th>근거 자료와 분석</th></tr></thead>
+        <tbody>
+          <tr><th>시간적</th><td><textarea class="ans" id="a11_time" rows="3" placeholder="근거 자료와 분석"></textarea></td></tr>
+          <tr><th>공간적</th><td><textarea class="ans" id="a11_space" rows="3" placeholder="근거 자료와 분석"></textarea></td></tr>
+          <tr><th>사회적</th><td><textarea class="ans" id="a11_social" rows="3" placeholder="근거 자료와 분석"></textarea></td></tr>
+          <tr><th>윤리적</th><td><textarea class="ans" id="a11_ethic" rows="3" placeholder="근거 자료와 분석"></textarea></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="q">
+      <h3>1-2. <span class="pts">3점</span></h3>
+      <p>다음 주장의 한계를 <b>서로 다른 관점 두 가지</b>로 지적하시오.</p>
+      <div class="claim">"폭염 피해는 결국 날씨 때문이다. 그러니 도심 곳곳에 무더위 쉼터를 더 만들면 해결된다."</div>
+      <textarea class="ans" id="a12" rows="7" placeholder="답안을 작성하세요."></textarea>
+      <div class="cnt" data-for="a12">0자</div>
+    </div>
+
+    <div class="q">
+      <h3>1-3. <span class="pts">3점</span></h3>
+      <p>폭염 피해 문제에 <b>통합적 관점이 필요한 이유</b>를 쓰시오. 그리고 <b>네 관점을 모두 반영한 해결 방안</b>을 <b>400자 내외</b>로 제시하시오.</p>
+      <textarea class="ans" id="a13" rows="12" placeholder="통합적 관점이 필요한 이유와 네 관점을 모두 반영한 해결 방안을 400자 내외로 작성하세요."></textarea>
+      <div class="cnt" data-for="a13" data-target="400">0자 / 400자 내외</div>
+    </div>
+
+    <div class="btns">
+      <button class="primary" id="submitBtn">답안 제출</button>
+      <button class="secondary" id="copyBtn">답안 복사</button>
+      <span id="saved"></span>
+    </div>
+  </section>
+
+  <section class="card done hidden" id="doneMsg">
+    <h2 style="color:#1b5e20">✅ 제출 완료</h2>
+    <p>제출 창구로 답안을 보냈습니다. 채팅창에 접수 확인 메시지가 표시되었는지 꼭 확인하세요. 확인 메시지가 없으면 [답안 복사] 후 다시 붙여넣어 보내 주세요.</p>
+  </section>
+</main>
+
+<aside>
+  <div class="chat">
+    <div class="ch">서논술형 제출 창구<small>복사한 답안을 여기에 붙여넣어 보내세요.</small></div>
+    <div class="frame">
+      <iframe src="https://copilotstudio.microsoft.com/environments/Default-9ef36566-f756-4f11-9c5f-307c10f409f9/bots/cre46_bot_RycZON/webchat?__version__=2&enableFileAttachment=false&cliAgent=true" frameborder="0" style="width:100%; height:100%; border:0;" title="서논술형 제출 창구"></iframe>
+    </div>
+  </div>
+</aside>
+</div>
+
+<div class="modal" id="confirmModal" role="dialog" aria-modal="true">
+  <div class="box">
+    <h2 style="margin-top:0;color:#b8401f">답안을 제출할까요?</h2>
+    <p id="confirmWarn" style="color:#c62828;font-weight:600"></p>
+    <p>아래 내용이 복사됩니다. <b>[복사하고 제출하기]</b>를 누른 뒤 <b>서논술형 제출 창구</b>에 붙여넣어(Ctrl+V / 길게 눌러 붙여넣기) 전송하세요.</p>
+    <pre id="preview"></pre>
+    <div class="btns">
+      <button class="primary" id="confirmYes">복사하고 제출하기</button>
+      <button class="secondary" id="confirmNo">계속 작성하기</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="sentModal" role="dialog" aria-modal="true">
+  <div class="box">
+    <h2 style="margin-top:0;color:#b8401f">📋 답안이 복사되었습니다</h2>
+    <ol>
+      <li>제출 창구(채팅창) 입력란을 누르세요.</li>
+      <li>붙여넣기(Ctrl+V)한 뒤 <b>전송</b>하세요.</li>
+      <li>채팅창에서 접수 확인을 본 뒤 아래 버튼을 누르세요.</li>
+    </ol>
+    <div class="btns">
+      <button class="primary" id="sentYes">채팅창으로 전송했어요</button>
+      <button class="secondary" id="sentNo">아직 안 보냈어요</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var EVAL = "폭염의 역설: 통합적 관점으로 바라보기";
+  var KEY = "seonnonsul_heatwave-paradox_";
+  var LIMIT = 30 * 60 * 1000;
+  var $ = function(id){ return document.getElementById(id); };
+  var fields = ["sid","sname","a11_time","a11_space","a11_social","a11_ethic","a12","a13"];
+  var tick = null;
+
+  function save(){
+    var d = {};
+    fields.forEach(function(f){ d[f] = $(f).value; });
+    try { localStorage.setItem(KEY+"data", JSON.stringify(d)); $("saved").textContent = "자동 저장됨 " + new Date().toLocaleTimeString("ko-KR"); } catch(e){}
+  }
+  function load(){
+    try {
+      var d = JSON.parse(localStorage.getItem(KEY+"data") || "{}");
+      fields.forEach(function(f){ if (d[f]) $(f).value = d[f]; });
+    } catch(e){}
+  }
+  function count(el){
+    var c = document.querySelector('.cnt[data-for="'+el.id+'"]');
+    if (!c) return;
+    var n = el.value.replace(/\s+$/,"").length;
+    var t = c.getAttribute("data-target");
+    if (t) {
+      t = +t;
+      c.textContent = n + "자 / " + t + "자 내외";
+      c.className = "cnt" + (n >= t*0.8 && n <= t*1.2 ? " ok" : (n > t*1.2 ? " over" : ""));
+    } else c.textContent = n + "자";
+  }
+  function setLock(locked){
+    document.querySelectorAll(".ans").forEach(function(t){ t.disabled = locked; });
+  }
+  function fmt(ms){
+    var s = Math.max(0, Math.ceil(ms/1000));
+    return String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0");
+  }
+  function runTimer(){
+    var start = +localStorage.getItem(KEY+"start");
+    if (!start) return;
+    $("startBtn").disabled = true; $("startBtn").textContent = "응시 중";
+    $("sid").disabled = $("sname").disabled = true;
+    setLock(!!localStorage.getItem(KEY+"done"));
+    clearInterval(tick);
+    function upd(){
+      var left = LIMIT - (Date.now() - start);
+      var el = $("timer");
+      if (left <= 0) {
+        el.textContent = "시간 종료"; el.className = "over";
+        clearInterval(tick);
+        setLock(true);
+        if (!localStorage.getItem(KEY+"timeup")) {
+          localStorage.setItem(KEY+"timeup","1");
+          alert("평가 시간이 끝났습니다. 답안 수정이 잠깁니다. 지금 바로 제출해 주세요.");
+          openConfirm(true);
+        }
+        return;
+      }
+      el.textContent = fmt(left);
+      el.className = left <= 5*60*1000 ? "warn" : "";
+    }
+    upd(); tick = setInterval(upd, 1000);
+  }
+  function buildText(){
+    var a = function(id){ var v = $(id).value.trim(); return v ? v : "(무응답)"; };
+    return "답안을 제출합니다. 평가명: " + EVAL + ", 학번: " + $("sid").value.trim() + ", 이름: " + $("sname").value.trim() + ". 답안: " +
+      "1번(1-1) 시간적: " + a("a11_time") + " / 공간적: " + a("a11_space") + " / 사회적: " + a("a11_social") + " / 윤리적: " + a("a11_ethic") +
+      " 2번(1-2) " + a("a12") +
+      " 3번(1-3) " + a("a13");
+  }
+  function copy(text, cb){
+    function fallback(){
+      var t = document.createElement("textarea");
+      t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch(e){}
+      document.body.removeChild(t); cb(ok);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function(){ cb(true); }, fallback);
+    else fallback();
+  }
+  function checkInfo(){
+    if (!$("sid").value.trim() || !$("sname").value.trim()) { alert("학번과 이름을 먼저 입력하세요."); $("sid").focus(); return false; }
+    return true;
+  }
+  function openConfirm(force){
+    if (!checkInfo()) return;
+    var empty = [];
+    [["a11_time","1-1 시간적"],["a11_space","1-1 공간적"],["a11_social","1-1 사회적"],["a11_ethic","1-1 윤리적"],["a12","1-2"],["a13","1-3"]].forEach(function(p){ if (!$(p[0]).value.trim()) empty.push(p[1]); });
+    $("confirmWarn").textContent = empty.length ? "아직 작성하지 않은 칸: " + empty.join(", ") : "";
+    $("confirmNo").style.display = force ? "none" : "";
+    $("preview").textContent = buildText();
+    $("confirmModal").classList.add("show");
+  }
+
+  load();
+  fields.forEach(function(f){
+    $(f).addEventListener("input", function(){ save(); count($(f)); });
+  });
+  document.querySelectorAll(".cnt").forEach(function(c){ count($(c.getAttribute("data-for"))); });
+  setLock(true);
+
+  $("startBtn").addEventListener("click", function(){
+    if (!checkInfo()) return;
+    if (!confirm("학번 " + $("sid").value.trim() + ", 이름 " + $("sname").value.trim() + "(으)로 응시를 시작합니다. 30분 타이머가 시작됩니다.")) return;
+    localStorage.setItem(KEY+"start", String(Date.now()));
+    save(); runTimer();
+  });
+  $("submitBtn").addEventListener("click", function(){ openConfirm(false); });
+  $("copyBtn").addEventListener("click", function(){
+    if (!checkInfo()) return;
+    copy(buildText(), function(ok){
+      alert(ok ? "답안이 복사되었습니다. 서논술형 제출 창구(채팅창)에 붙여넣어 보내세요." : "자동 복사에 실패했습니다. [답안 제출]의 미리보기 내용을 직접 선택해 복사하세요.");
+    });
+  });
+  $("confirmNo").addEventListener("click", function(){ $("confirmModal").classList.remove("show"); });
+  $("confirmYes").addEventListener("click", function(){
+    copy(buildText(), function(ok){
+      if (!ok) { alert("자동 복사에 실패했습니다. 미리보기 내용을 길게 눌러 직접 복사하세요."); return; }
+      $("confirmModal").classList.remove("show");
+      $("sentModal").classList.add("show");
+    });
+  });
+  $("sentNo").addEventListener("click", function(){ $("sentModal").classList.remove("show"); });
+  $("sentYes").addEventListener("click", function(){
+    $("sentModal").classList.remove("show");
+    localStorage.setItem(KEY+"done", new Date().toISOString());
+    setLock(true);
+    $("doneMsg").classList.remove("hidden");
+    $("doneMsg").scrollIntoView({behavior:"smooth"});
+  });
+
+  if (localStorage.getItem(KEY+"done")) $("doneMsg").classList.remove("hidden");
+  runTimer();
+})();
+</script>
+</body>
+</html>
