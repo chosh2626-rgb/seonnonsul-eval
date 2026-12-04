@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026학년도 2학기 통합사회 서논술형 평가</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:#f4f6f9;color:#222;line-height:1.6}
+header{background:#1f4e79;color:#fff;padding:18px 20px}
+header h1{margin:0 0 6px;font-size:1.35rem}
+header .meta{font-size:.95rem;opacity:.95}
+.wrap{display:flex;gap:20px;max-width:1400px;margin:0 auto;padding:20px}
+main{flex:1 1 60%;min-width:0}
+aside{flex:0 0 38%;position:sticky;top:20px;align-self:flex-start;height:calc(100vh - 40px);min-height:560px;display:flex;flex-direction:column}
+.card{background:#fff;border-radius:10px;padding:18px 20px;margin-bottom:18px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+h2{font-size:1.1rem;margin:0 0 10px;color:#1f4e79}
+h3{font-size:1rem;margin:16px 0 6px}
+.notice li{margin-bottom:4px}
+.notice .hl{color:#c0392b;font-weight:bold}
+.passage{border:1px solid #bbb;border-radius:6px;padding:12px 14px;background:#fafafa;margin:10px 0}
+.passage p{margin:4px 0}
+.src{font-size:.82rem;color:#666;margin-top:6px}
+.cond{background:#eef4fb;border-left:4px solid #1f4e79;padding:8px 12px;margin:10px 0;font-size:.93rem}
+.pts{color:#1f4e79;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-weight:bold;font-size:.92rem;margin:10px 0 4px}
+input[type=text],textarea{width:100%;padding:8px 10px;border:1px solid #bbb;border-radius:6px;font-size:1rem;font-family:inherit}
+textarea{min-height:80px;resize:vertical}
+.cnt{text-align:right;font-size:.8rem;color:#777}
+.ans-block{border-top:1px dashed #ccc;padding-top:8px;margin-top:8px}
+.btn{background:#1f4e79;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:1rem;cursor:pointer;width:100%}
+.btn:hover{background:#163a5a}
+#msg{margin-top:10px;font-size:.92rem;color:#1e7e34;min-height:1.2em}
+.chat-box{background:#fff;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.08);flex:1;display:flex;flex-direction:column;overflow:hidden;min-height:560px}
+.chat-box .ttl{background:#1f4e79;color:#fff;padding:10px 14px;font-weight:bold}
+.chat-box .frame{flex:1;min-height:560px}
+@media (max-width:900px){
+ .wrap{flex-direction:column;padding:12px}
+ aside{position:static;height:auto;flex:none;width:100%}
+ .chat-box .frame{height:600px}
+ .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>2026학년도 2학기 통합사회 서논술형 평가</h1>
+  <div class="meta">과목: 통합사회1 (고등학교 1학년) · 단원: Ⅰ. 통합적 관점 · 총점: 2문항 10점<br>
+  마감: 선생님 안내에 따름</div>
+</header>
+
+<div class="wrap">
+<main>
+  <section class="card notice">
+    <h2>유의 사항</h2>
+    <ul>
+      <li>학번과 이름을 정확히 입력하세요.</li>
+      <li>각 문항의 <b>조건</b>을 확인하고 답안을 작성하세요.</li>
+      <li>작성 중인 답안은 이 브라우저에 자동 저장됩니다. (다른 기기·브라우저에서는 보이지 않습니다.)</li>
+      <li>작성을 마치면 <b>[답안 복사]</b> 버튼을 누른 뒤, 오른쪽(모바일은 아래) 채팅창에 붙여넣어 보내세요.</li>
+      <li class="hl">채팅창으로 제출하면 답안이 저장되고 선생님(관리자) 이메일로 전달됩니다.</li>
+      <li>마감은 선생님 안내에 따릅니다.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>학생 정보</h2>
+    <div class="grid">
+      <div><label for="sid">학번</label><input type="text" id="sid" placeholder="예: 10101" inputmode="numeric"></div>
+      <div><label for="sname">이름</label><input type="text" id="sname" placeholder="이름"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>[문항 1] <span class="pts">(5점)</span></h2>
+    <p>다음은 '햄버거 문화'를 탐구하기 위해 만든 질문이다. 물음에 답하시오.</p>
+    <div class="passage">
+      <p>(가) "현대 사회에서 햄버거 소비가 증가하게 된 구조적 배경은 무엇일까?"</p>
+      <p>(나) "우리나라 사람들은 언제부터 햄버거를 먹기 시작하였을까?"</p>
+      <p>(다) "햄버거를 소비하는 과정에서 어떤 가치를 중시해야 할까?"</p>
+      <p>(라) "지역마다 햄버거에 들어가는 재료가 다른 이유는 무엇일까?"</p>
+      <div class="src">출처: 통합사회1 교과서, Ⅰ. 통합적 관점(교과서 8~17쪽 범위, 교사용 지도서 자료 해설). 질문 원문을 그대로 싣고 순서만 바꿈.</div>
+    </div>
+    <p><b>1-1.</b> (가)~(라)는 각각 어떤 관점에서 햄버거 문화를 탐구하는 질문인지 쓰시오. <span class="pts">[2점]</span><br>
+    <b>1-2.</b> 1-1에서 그렇게 판단한 근거를 (가)~(라) 각각에 대해 쓰시오. <span class="pts">[3점]</span></p>
+    <div class="cond"><b>&lt;조건&gt;</b><br>
+      ① 관점은 '시간적, 공간적, 사회적, 윤리적 관점' 가운데 하나씩 쓸 것(중복 없음).<br>
+      ② 근거에는 질문 속 핵심 표현과, 그 관점이 초점을 두는 대상을 함께 쓸 것.<br>
+      ③ 근거는 질문마다 1~2문장으로 쓸 것.</div>
+    <div id="q1"></div>
+  </section>
+
+  <section class="card">
+    <h2>[문항 2] <span class="pts">(5점)</span></h2>
+    <p>다음은 방송 콘텐츠를 탐구하는 두 가지 관점이다. 물음에 답하시오.</p>
+    <div class="passage">
+      <p>(가) 방송 콘텐츠가 사회 구조와 제도 내에서 어떻게 기능하는지 조명한다. 이를 통해 콘텐츠가 사회적 규범, 가치, 그리고 기대에 어떻게 영향을 주고받는지를 이해한다. 또한 콘텐츠가 다양한 사회적 집단에게 어떤 의미를 가지며, 이를 통해 사회적 변화나 대화를 어떻게 촉진하는지를 분석한다.</p>
+      <p>(나) 방송 콘텐츠가 제작된 역사적 배경과 그 시대의 사회적, 문화적 특성을 이해하는 데 초점을 맞춘다. 이를 통해 콘텐츠 내의 주제, 가치, 그리고 표현 방식이 해당 시기의 사회적 이슈와 어떻게 연결되는지 분석한 다. 또한 시간이 지남에 따라 콘텐츠의 수용 방식과 해석이 어떻게 변화하는지를 탐구한다.</p>
+      <div class="src">출처: 통합사회1 교과서, Ⅰ. 통합적 관점, 단원 평가 문항 12번 제시문(교사용 지도서 자료, 쪽수 미표기).</div>
+    </div>
+    <p><b>2-1.</b> (가), (나)는 각각 어떤 관점인지 쓰고, 그렇게 판단한 근거를 제시문의 표현을 들어 쓰시오. <span class="pts">[3점]</span><br>
+    <b>2-2.</b> 방송 콘텐츠를 ① 공간적 관점과 ② 윤리적 관점에서 탐구하는 질문을 하나씩 만들고, 각 질문이 그 관점에 해당하는 이유를 쓰시오. <span class="pts">[2점]</span></p>
+    <div class="cond"><b>&lt;조건&gt;</b><br>
+      ① 2-1의 근거는 제시문 속 핵심 표현을 인용해 쓸 것.<br>
+      ② 2-2의 질문은 의문문으로 쓰고, (가)·(나)와 같은 관점의 질문은 인정하지 않음.<br>
+      ③ 이유는 질문마다 1문장 이상으로 쓸 것.</div>
+    <div id="q2"></div>
+  </section>
+
+  <section class="card">
+    <button class="btn" id="copyBtn">답안 복사</button>
+    <div id="msg"></div>
+    <p style="font-size:.9rem;color:#555;margin:8px 0 0">복사한 뒤 채팅창 입력란에 붙여넣기(Ctrl+V, 모바일은 길게 눌러 붙여넣기)하고 보내세요.</p>
+  </section>
+</main>
+
+<aside>
+  <div class="chat-box">
+    <div class="ttl">답안 제출 채팅창</div>
+    <div class="frame">
+      <iframe src="https://copilotstudio.microsoft.com/environments/Default-9ef36566-f756-4f11-9c5f-307c10f409f9/bots/cre46_bot_RycZON/webchat?__version__=2&enableFileAttachment=false&cliAgent=true" frameborder="0" style="width:100%; height:100%; border:0;" title="답안 제출 채팅창"></iframe>
+    </div>
+  </div>
+</aside>
+</div>
+
+<script>
+(function(){
+  var EXAM = "2026학년도 2학기 통합사회 서논술형 평가";
+  var KEY = "seonnonsul_2026-2-integrated-social";
+  var Q1 = ["가","나","다","라"];
+  var Q2 = [
+    {id:"q2_1_ga_view", label:"2-1 (가) 관점", type:"input"},
+    {id:"q2_1_ga_reason", label:"2-1 (가) 근거", type:"ta"},
+    {id:"q2_1_na_view", label:"2-1 (나) 관점", type:"input"},
+    {id:"q2_1_na_reason", label:"2-1 (나) 근거", type:"ta"},
+    {id:"q2_2_sp_q", label:"2-2 ① 공간적 관점 질문", type:"input"},
+    {id:"q2_2_sp_r", label:"2-2 ① 공간적 관점 이유", type:"ta"},
+    {id:"q2_2_et_q", label:"2-2 ② 윤리적 관점 질문", type:"input"},
+    {id:"q2_2_et_r", label:"2-2 ② 윤리적 관점 이유", type:"ta"}
+  ];
+  function field(id,label,type){
+    var el = type==="ta" ? '<textarea id="'+id+'"></textarea>' : '<input type="text" id="'+id+'">';
+    return '<label for="'+id+'">'+label+'</label>'+el+'<div class="cnt" id="'+id+'_c">0자</div>';
+  }
+  var h1="";
+  Q1.forEach(function(k){
+    h1+='<div class="ans-block"><h3>('+k+')</h3>'+field("q1_"+k+"_view","관점 (1-1)","input")+field("q1_"+k+"_reason","판단 근거 (1-2)","ta")+'</div>';
+  });
+  document.getElementById("q1").innerHTML=h1;
+  var h2="";
+  Q2.forEach(function(f,i){
+    if(i%2===0) h2+='<div class="ans-block">';
+    h2+=field(f.id,f.label,f.type);
+    if(i%2===1) h2+='</div>';
+  });
+  document.getElementById("q2").innerHTML=h2;
+
+  var ids=["sid","sname"];
+  Q1.forEach(function(k){ids.push("q1_"+k+"_view","q1_"+k+"_reason");});
+  Q2.forEach(function(f){ids.push(f.id);});
+
+  var saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){}
+  function v(id){return document.getElementById(id).value.trim();}
+  function upd(id){var c=document.getElementById(id+"_c");if(c)c.textContent=document.getElementById(id).value.replace(/\s/g,"").length+"자 (공백 제외) / "+document.getElementById(id).value.length+"자 (공백 포함)";}
+  function save(){var o={};ids.forEach(function(id){o[id]=document.getElementById(id).value;});try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
+  ids.forEach(function(id){
+    var el=document.getElementById(id);
+    if(saved[id]) el.value=saved[id];
+    upd(id);
+    el.addEventListener("input",function(){upd(id);save();});
+  });
+
+  function buildText(){
+    var a1=Q1.map(function(k){return "("+k+") 관점: "+(v("q1_"+k+"_view")||"(미작성)")+" / 근거: "+(v("q1_"+k+"_reason")||"(미작성)");}).join(" ");
+    var a2="2-1 (가) 관점: "+(v("q2_1_ga_view")||"(미작성)")+" / 근거: "+(v("q2_1_ga_reason")||"(미작성)")+
+      " 2-1 (나) 관점: "+(v("q2_1_na_view")||"(미작성)")+" / 근거: "+(v("q2_1_na_reason")||"(미작성)")+
+      " 2-2 ① 공간적 질문: "+(v("q2_2_sp_q")||"(미작성)")+" / 이유: "+(v("q2_2_sp_r")||"(미작성)")+
+      " 2-2 ② 윤리적 질문: "+(v("q2_2_et_q")||"(미작성)")+" / 이유: "+(v("q2_2_et_r")||"(미작성)");
+    return "답안을 제출합니다. 평가명: "+EXAM+", 학번: "+v("sid")+", 이름: "+v("sname")+". 답안: 1번 "+a1+" 2번 "+a2;
+  }
+  function fallbackCopy(t){
+    var ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}
+    document.body.removeChild(ta);return ok;
+  }
+  document.getElementById("copyBtn").addEventListener("click",function(){
+    var msg=document.getElementById("msg");
+    if(!v("sid")||!v("sname")){msg.style.color="#c0392b";msg.textContent="학번과 이름을 먼저 입력하세요.";return;}
+    var t=buildText();
+    var done=function(){msg.style.color="#1e7e34";msg.textContent="답안이 복사되었습니다. 채팅창에 붙여넣어 보내 주세요.";};
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(t).then(done,function(){if(fallbackCopy(t))done();else{msg.style.color="#c0392b";msg.textContent="복사에 실패했습니다. 다시 시도해 주세요.";}});
+    }else if(fallbackCopy(t)){done();}
+    else{msg.style.color="#c0392b";msg.textContent="복사에 실패했습니다. 다시 시도해 주세요.";}
+  });
+})();
+</script>
+</body>
+</html>
