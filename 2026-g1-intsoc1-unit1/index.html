@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 고1 통합사회1 Ⅰ. 통합적 관점 서논술형 평가</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#f3f5f9;color:#1f2937;line-height:1.65}
+header{background:#1e3a8a;color:#fff;padding:20px 24px}
+header h1{margin:0 0 6px;font-size:1.35rem}
+header .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.93rem;opacity:.95}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;max-width:1400px;margin:0 auto;padding:20px}
+.card{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:20px;margin-bottom:18px}
+.card h2{margin:0 0 12px;font-size:1.1rem;color:#1e3a8a}
+.notice ul{margin:0;padding-left:20px}
+.notice li{margin:4px 0}
+.notice .em{color:#b91c1c;font-weight:700}
+.info{display:flex;gap:12px;flex-wrap:wrap}
+.info label{flex:1 1 160px;font-weight:600}
+.info input{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:1rem}
+.q-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pts{background:#e0e7ff;color:#1e3a8a;border-radius:999px;padding:2px 12px;font-weight:700;font-size:.9rem;white-space:nowrap}
+.passage{background:#f8fafc;border-left:4px solid #94a3b8;padding:12px 14px;margin:10px 0;font-size:.95rem}
+.passage .tag{font-weight:700}
+table{border-collapse:collapse;margin:10px 0;font-size:.92rem;min-width:260px}
+caption{text-align:left;font-weight:700;margin-bottom:4px}
+th,td{border:1px solid #cbd5e1;padding:5px 12px;text-align:center}
+th{background:#e2e8f0}
+.src{font-size:.8rem;color:#64748b;margin-top:6px}
+.ask{font-weight:700;margin:12px 0 6px}
+.cond{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px 14px;font-size:.93rem}
+.cond div{margin:2px 0}
+textarea{width:100%;min-height:200px;margin-top:12px;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:1rem;font-family:inherit;line-height:1.6;resize:vertical}
+textarea:focus,.info input:focus{outline:2px solid #3b82f6;border-color:#3b82f6}
+.count{text-align:right;font-size:.9rem;margin-top:4px;color:#64748b}
+.count b.ok{color:#15803d}.count b.low{color:#b45309}.count b.high{color:#b91c1c}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{cursor:pointer;border:0;border-radius:8px;padding:12px 20px;font-size:1rem;font-weight:700}
+.primary{background:#1e3a8a;color:#fff}.primary:hover{background:#1e40af}
+.ghost{background:#e2e8f0;color:#1f2937}
+#saved{font-size:.85rem;color:#64748b}
+.chat{position:sticky;top:20px;height:calc(100vh - 40px);min-height:620px;display:flex;flex-direction:column;padding:0;overflow:hidden}
+.chat h2{margin:0;padding:14px 16px;background:#1e3a8a;color:#fff;font-size:1rem}
+.chat .tip{padding:8px 16px;font-size:.85rem;background:#eff6ff;color:#1e3a8a}
+.chat .frame{flex:1;min-height:560px}
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal-bg.show{display:flex}
+.modal{background:#fff;border-radius:12px;max-width:520px;width:100%;padding:22px;max-height:90vh;overflow:auto}
+.modal h3{margin:0 0 10px;color:#1e3a8a}
+.modal .sum{background:#f8fafc;border-radius:8px;padding:10px 14px;font-size:.93rem;margin:10px 0}
+.modal .warn{color:#b45309;font-size:.9rem}
+.modal .btns{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.done{display:none;background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;border-radius:10px;padding:14px 16px;margin-top:14px}
+.done.show{display:block}
+.done textarea{min-height:90px;font-size:.85rem;background:#fff}
+@media (max-width:960px){.wrap{grid-template-columns:1fr;padding:12px}.chat{position:static;height:auto;min-height:0}.chat .frame{height:600px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>2026 고1 통합사회1 Ⅰ. 통합적 관점 서논술형 평가</h1>
+  <div class="meta">
+    <span>과목: 통합사회1</span>
+    <span>출제: 조성현 선생님</span>
+    <span>문항: 2문항 / 총 20점</span>
+    <span>마감 일시: <b id="deadline">선생님 안내에 따름</b></span>
+  </div>
+</header>
+
+<div class="wrap">
+<main>
+  <section class="card notice">
+    <h2>유의 사항</h2>
+    <ul>
+      <li>문항은 2개이며 각 10점, 총 20점입니다.</li>
+      <li>문항별 권장 분량은 <b>300자 내외(250~350자, 공백 포함)</b>입니다. 답안창 아래 글자 수를 확인하세요.</li>
+      <li>작성 중인 답안은 이 브라우저에 자동 저장됩니다. 다른 기기·브라우저에서는 이어서 쓸 수 없습니다.</li>
+      <li>작성이 끝나면 <b>[답안 제출하기]</b>를 누르세요. 확인 후 답안이 클립보드에 복사되면 <b>오른쪽(모바일은 아래) 채팅창에 붙여넣어(Ctrl+V) 보내세요.</b></li>
+      <li class="em">채팅창으로 제출하면 답안이 저장되고 선생님(관리자) 이메일로 전달됩니다.</li>
+      <li>채팅창에서 제출 완료 안내를 받아야 제출이 끝납니다. 마감 일시 이후에는 제출할 수 없습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>응시자 정보</h2>
+    <div class="info">
+      <label>학번 <input id="sid" inputmode="numeric" placeholder="예: 10101" autocomplete="off"></label>
+      <label>이름 <input id="sname" placeholder="예: 홍길동" autocomplete="off"></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="q-head"><h2>문항 1</h2><span class="pts">10점</span></div>
+    <div class="passage">
+      <div class="tag">(가)</div>
+      질병관리청에 따르면 2026년 여름(5월 15일~9월 30일) 응급실을 찾은 온열질환자는 4,066명이었다. 전년(4,460명)보다 8.8% 줄었다. 그러나 추정 사망자는 36명으로 전년(29명)보다 24.1% 늘었다. 8월 1~10일에 전체 환자의 38%가 몰렸는데, 이때 평균 최고기온은 34.4℃로 전년보다 2.9℃ 높았다. 환자의 75.3%는 작업장·논밭·길가 같은 실외에서 나왔다. 반면 집에서 쓰러진 환자는 237명에서 353명으로 48.9% 늘었다. 65세 이상 환자 비중은 30.1%에서 34.9%로 높아졌고, 80세 이상 사망자는 10명에서 17명으로 늘었다. 사망자 36명 중 18명은 무직이었다. 인구 10만 명당 환자 수는 울산(15.4명)·전북(14.7명)·제주(13.6명) 순으로 많았다. 한편 기상청에 따르면 2026년 여름(6~8월) 전국 평균기온은 25.4℃로 평년보다 1.7℃ 높았고, 열대야일수 18.2일은 역대 2위였다.
+      <table>
+        <caption>&lt;표&gt; 연도별 온열질환자 수(사망자 수)</caption>
+        <tr><th>연도</th><th>환자 수(사망자 수)</th></tr>
+        <tr><td>2018</td><td>4,526명(48명)</td></tr>
+        <tr><td>2023</td><td>2,818명(32명)</td></tr>
+        <tr><td>2024</td><td>3,704명(34명)</td></tr>
+        <tr><td>2025</td><td>4,460명(29명)</td></tr>
+        <tr><td>2026</td><td>4,066명(36명)</td></tr>
+      </table>
+      <div class="src">출처: 질병관리청 보도자료 「올해 온열질환자 8.8% 감소했지만 추정 사망자는 증가, 고령층 보호 강화 필요」(2026.10.12.), 의약일보(2026.10.02.)를 재구성함.</div>
+    </div>
+    <p class="ask">제시문 (가)의 온열질환 문제를 시간적, 공간적, 사회적 관점에서 각각 분석하시오.</p>
+    <div class="cond"><b>조건</b>
+      <div>① 세 관점을 모두 쓰되, 관점마다 제시문의 수치를 1개 이상 근거로 들 것.</div>
+      <div>② 각 관점의 특징이 드러나게 쓸 것.</div>
+      <div>③ 300자 내외(250~350자)로 쓸 것.</div>
+    </div>
+    <textarea id="a1" placeholder="문항 1 답안을 작성하세요."></textarea>
+    <div class="count" id="c1">0자 (공백 포함) · 권장 250~350자</div>
+  </section>
+
+  <section class="card">
+    <div class="q-head"><h2>문항 2</h2><span class="pts">10점</span></div>
+    <div class="passage">
+      <div class="tag">(나)</div>
+      국가데이터처의 2025년 인구주택총조사에 따르면 총인구 5,182만 명 가운데 50.9%인 2,638만 명이 수도권에 산다. 수도권 인구 비중은 2019년 처음 50%를 넘은 뒤 해마다 커지고 있다. 2025년 수도권과 중부권 인구는 각각 0.3% 늘었지만, 호남권과 영남권은 각각 0.4% 줄었다. 전국 229개 시군구 중 147곳에서 인구가 감소했고, 224곳은 노인이 어린이보다 많았다. 국회예산정책처는 2045년 총인구가 4,884만 명으로 줄어드는 동안 수도권 인구는 0.6%만 줄지만 비수도권은 10.9% 줄 것으로 내다봤다. 그 결과 수도권 비중은 53.7%까지 오른다. 광주(-17.4%)와 부산(-16.3%) 같은 광역시도 인구가 크게 줄 전망이다. 인구 밀도가 낮아지면 공공서비스를 유지하는 비용이 오르고, 의료·돌봄 수요는 커질 것으로 보인다.
+      <div class="src">출처: 국가데이터처 「2025년 인구주택총조사 결과」(대한민국 정책브리핑, 2026.07.28.), 국회예산정책처 「지역인구전망: 2026~2045」(2026.11.18.), 뉴시스(2026.11.19.)를 재구성함.</div>
+    </div>
+    <p class="ask">제시문 (나)의 수도권 집중과 지방 소멸 문제를 공간적 관점과 윤리적 관점에서 각각 분석하고, 한 관점으로만 볼 때의 한계를 들어 통합적 관점에서 해결 방안을 1가지 제시하시오.</p>
+    <div class="cond"><b>조건</b>
+      <div>① 공간적 관점 분석에는 제시문의 수치를 1개 이상 근거로 들 것.</div>
+      <div>② 해결 방안은 두 관점 이상을 함께 고려할 것.</div>
+      <div>③ 300자 내외(250~350자)로 쓸 것.</div>
+    </div>
+    <textarea id="a2" placeholder="문항 2 답안을 작성하세요."></textarea>
+    <div class="count" id="c2">0자 (공백 포함) · 권장 250~350자</div>
+  </section>
+
+  <section class="card">
+    <h2>답안 제출</h2>
+    <div class="actions">
+      <button class="primary" id="submitBtn">답안 제출하기 (답안 복사)</button>
+      <button class="ghost" id="resetBtn">작성 내용 지우기</button>
+      <span id="saved"></span>
+    </div>
+    <div class="done" id="done">
+      <b>✅ 답안이 복사되었습니다.</b><br>
+      이제 <b>채팅창 입력란에 붙여넣기(Ctrl+V / 길게 눌러 붙여넣기)</b> 후 전송하세요.
+      채팅창에서 <b>제출 완료</b> 안내가 나오면 제출이 끝납니다.
+      <div id="manual" style="display:none">자동 복사가 안 되었습니다. 아래 내용을 모두 선택해 복사하세요.
+        <textarea id="manualText" readonly></textarea>
+      </div>
+    </div>
+  </section>
+</main>
+
+<aside class="card chat">
+  <h2>💬 서논술형 제출 창구</h2>
+  <div class="tip">복사한 답안을 이 채팅창에 붙여넣어 보내세요.</div>
+  <div class="frame">
+    <iframe src="https://copilotstudio.microsoft.com/environments/Default-9ef36566-f756-4f11-9c5f-307c10f409f9/bots/cre46_bot_RycZON/webchat?__version__=2&enableFileAttachment=false&cliAgent=true" frameborder="0" style="width:100%; height:100%; border:0;" title="서논술형 제출 창구"></iframe>
+  </div>
+</aside>
+</div>
+
+<div class="modal-bg" id="modal">
+  <div class="modal" role="dialog" aria-modal="true">
+    <h3>답안을 제출할까요?</h3>
+    <div class="sum" id="sum"></div>
+    <div class="warn" id="warn"></div>
+    <p style="font-size:.92rem">[확인]을 누르면 답안이 복사됩니다. 채팅창에 붙여넣어 보내야 제출이 완료됩니다.</p>
+    <div class="btns">
+      <button class="ghost" id="cancelBtn">다시 확인</button>
+      <button class="primary" id="okBtn">확인 (답안 복사)</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var TITLE = "2026 고1 통합사회1 Ⅰ. 통합적 관점 서논술형 평가";
+  var KEY = "seonnonsul:2026-g1-intsoc1-unit1";
+  var MIN = 250, MAX = 350;
+  var $ = function(id){ return document.getElementById(id); };
+  var fields = ["sid","sname","a1","a2"];
+
+  function len(s){ return Array.from(s).length; }
+  function updateCount(n){
+    var l = len($("a"+n).value);
+    var cls = l === 0 ? "" : (l < MIN ? "low" : (l > MAX ? "high" : "ok"));
+    var msg = l === 0 ? "" : (l < MIN ? " · 분량 부족" : (l > MAX ? " · 분량 초과" : " · 적정"));
+    $("c"+n).innerHTML = '<b class="'+cls+'">'+l+'자</b> (공백 포함) · 권장 '+MIN+'~'+MAX+'자'+msg;
+  }
+  function save(){
+    var d = {};
+    fields.forEach(function(f){ d[f] = $(f).value; });
+    try{
+      localStorage.setItem(KEY, JSON.stringify(d));
+      $("saved").textContent = "자동 저장됨 " + new Date().toLocaleTimeString("ko-KR");
+    }catch(e){ $("saved").textContent = "자동 저장을 사용할 수 없습니다."; }
+  }
+  function load(){
+    try{
+      var d = JSON.parse(localStorage.getItem(KEY) || "{}");
+      fields.forEach(function(f){ if(d[f]) $(f).value = d[f]; });
+    }catch(e){}
+    updateCount(1); updateCount(2);
+  }
+  fields.forEach(function(f){
+    $(f).addEventListener("input", function(){
+      if(f === "a1") updateCount(1);
+      if(f === "a2") updateCount(2);
+      save();
+    });
+  });
+
+  function oneLine(s){ return s.trim().replace(/\s*\n+\s*/g, " "); }
+  function esc(s){ return s.replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function buildText(){
+    return "답안을 제출합니다. 평가명: " + TITLE +
+      ", 학번: " + $("sid").value.trim() +
+      ", 이름: " + $("sname").value.trim() +
+      ". 답안: 1번 " + oneLine($("a1").value) +
+      " 2번 " + oneLine($("a2").value);
+  }
+
+  $("submitBtn").addEventListener("click", function(){
+    var sid = $("sid").value.trim(), nm = $("sname").value.trim();
+    if(!sid){ alert("학번을 입력하세요."); $("sid").focus(); return; }
+    if(!nm){ alert("이름을 입력하세요."); $("sname").focus(); return; }
+    if(!$("a1").value.trim()){ alert("문항 1 답안을 작성하세요."); $("a1").focus(); return; }
+    if(!$("a2").value.trim()){ alert("문항 2 답안을 작성하세요."); $("a2").focus(); return; }
+    var l1 = len($("a1").value), l2 = len($("a2").value);
+    $("sum").innerHTML = "학번: <b>"+esc(sid)+"</b> / 이름: <b>"+esc(nm)+"</b><br>문항 1: "+l1+"자 / 문항 2: "+l2+"자";
+    var w = [];
+    [[1,l1],[2,l2]].forEach(function(p){
+      if(p[1] < MIN || p[1] > MAX) w.push("⚠ 문항 "+p[0]+"의 분량이 권장 분량("+MIN+"~"+MAX+"자)을 벗어났습니다.");
+    });
+    $("warn").innerHTML = w.join("<br>");
+    $("modal").classList.add("show");
+  });
+  $("cancelBtn").addEventListener("click", function(){ $("modal").classList.remove("show"); });
+
+  function showDone(copied, text){
+    $("done").classList.add("show");
+    $("manual").style.display = copied ? "none" : "block";
+    if(!copied){ $("manualText").value = text; $("manualText").select(); }
+    $("done").scrollIntoView({behavior:"smooth", block:"center"});
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try{ ok = document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta); return ok;
+  }
+  $("okBtn").addEventListener("click", function(){
+    $("modal").classList.remove("show");
+    var text = buildText();
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){ showDone(true, text); },
+        function(){ showDone(fallbackCopy(text), text); });
+    } else {
+      showDone(fallbackCopy(text), text);
+    }
+  });
+
+  $("resetBtn").addEventListener("click", function(){
+    if(!confirm("작성한 학번·이름·답안을 모두 지울까요? 되돌릴 수 없습니다.")) return;
+    fields.forEach(function(f){ $(f).value = ""; });
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    updateCount(1); updateCount(2); $("saved").textContent = "";
+    $("done").classList.remove("show");
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>
